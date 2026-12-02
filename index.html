@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en-SG" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03050D">
+  <meta name="description" content="ACER Innovation Symposium 2027 — Impact to the Edge.">
+  <title>ACER Innovation Symposium 2027 — Impact to the Edge</title>
+  <link rel="icon" type="image/png" href="assets/images/emblem.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.className = d.className.replace('no-js', 'js');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        d.className += ' is-intro';
+        // Failsafe: never leave the hero hidden if a script fails to load
+        setTimeout(function () { d.className = d.className.replace(/\bis-intro\b/g, '') + ' show-logo show-theme show-cd'; }, 6000);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Living universe: WebGL canvas (fallback 2D canvas is created by script if WebGL is unavailable) -->
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Intro overlay (warp + logo assembly). Tap / key to skip. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <span class="intro__skip">Tap to skip</span>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__brand" href="#hero" aria-label="ACER Innovation Symposium 2027 — back to top">
+        <img src="assets/images/emblem.png" alt="" width="36" height="36">
+        <span class="nav__brand-text">ACER <b>2027</b></span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#numbers">Booths</a></li>
+        <li><a href="#exhibition">Exhibition</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#door-gift">Door Gift</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#programme">Programme</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= 1. HERO ================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <h1 class="sr-only" id="hero-title">ACER Innovation Symposium 2027</h1>
+
+      <div class="logo-stage" id="logo-stage">
+        <div class="logo-float" id="logo-float">
+          <img class="logo-img" id="logo-img" src="assets/images/logo.png" alt="ACER Innovation Symposium 2027 logo" width="1600" height="821">
+          <canvas class="logo-fx" id="logo-fx" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <p class="hero__theme" id="hero-theme"><span>Impact to the Edge</span></p>
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <p class="countdown__date" id="countdown-date"></p>
+        <div class="countdown__grid" id="countdown-grid" role="timer" aria-label="Countdown to the symposium">
+          <div class="cd-unit"><div class="cd-digits" data-unit="d">00</div><span class="cd-label">Days</span></div>
+          <div class="cd-sep" aria-hidden="true">:</div>
+          <div class="cd-unit"><div class="cd-digits" data-unit="h">00</div><span class="cd-label">Hours</span></div>
+          <div class="cd-sep" aria-hidden="true">:</div>
+          <div class="cd-unit"><div class="cd-digits" data-unit="m">00</div><span class="cd-label">Minutes</span></div>
+          <div class="cd-sep" aria-hidden="true">:</div>
+          <div class="cd-unit"><div class="cd-digits" data-unit="s">00</div><span class="cd-label">Seconds</span></div>
+        </div>
+        <p class="countdown__status" id="countdown-status" hidden></p>
+      </div>
+
+      <button class="tilt-btn" id="tilt-btn" type="button" hidden>Enable motion tilt</button>
+
+      <a class="scroll-cue" href="#mission">
+        <span>Scroll to begin the journey</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ================= 2. MISSION / OBJECTIVES ================= -->
+    <section class="section" id="mission" aria-labelledby="mission-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">01 · Mission</p>
+        <h2 id="mission-title">Symposium Objectives</h2>
+      </header>
+      <div class="mission-grid">
+        <article class="mission-card hud reveal" style="--i:0">
+          <span class="mission-card__no" aria-hidden="true">M-01</span>
+          <span class="mission-card__orb" aria-hidden="true"></span>
+          <p>To showcase formation endorsed innovation projects Tier 1 for WY26/27.</p>
+        </article>
+        <article class="mission-card hud reveal" style="--i:1">
+          <span class="mission-card__no" aria-hidden="true">M-02</span>
+          <span class="mission-card__orb" aria-hidden="true"></span>
+          <p>To showcase outcome of #HACK26 featuring top 3 winning projects.</p>
+        </article>
+        <article class="mission-card hud reveal" style="--i:2">
+          <span class="mission-card__no" aria-hidden="true">M-03</span>
+          <span class="mission-card__orb" aria-hidden="true"></span>
+          <p>To recognise innovators' efforts in their innovation projects</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 3. BY THE NUMBERS ================= -->
+    <section class="section" id="numbers" aria-labelledby="numbers-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">02 · By the Numbers</p>
+        <h2 id="numbers-title">Total Number of Participating Booths</h2>
+      </header>
+      <div class="numbers-grid">
+        <div class="stat hud reveal" style="--i:0">
+          <p class="stat__label">Tier 1 Projects</p>
+          <p class="stat__value"><span class="br">[</span><span class="counter" data-count-group="tier1" data-target="6">6</span><span class="br">]</span> <span class="stat__unit">booths</span></p>
+        </div>
+        <div class="stat hud reveal" style="--i:1">
+          <p class="stat__label">Tier 2 Projects</p>
+          <p class="stat__value"><span class="br">[</span><span class="counter" data-count-group="tier2" data-target="0">0</span><span class="br">]</span> <span class="stat__unit">booths</span></p>
+        </div>
+        <div class="stat hud reveal" style="--i:2">
+          <p class="stat__label">Hackathon Top 3</p>
+          <p class="stat__value"><span class="br">[</span><span class="counter" data-count-group="hack26" data-target="3">3</span><span class="br">]</span> <span class="stat__unit">booths</span></p>
+        </div>
+        <div class="stat stat--total hud reveal" style="--i:3">
+          <p class="stat__value"><span class="br">[</span><span class="counter" data-count-group="all" data-target="9">9</span><span class="br">]</span> <span class="stat__unit">Booths in Total</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. THE EXHIBITION: SEGMENTED ================= -->
+    <section class="section" id="exhibition" aria-labelledby="exhibition-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">03 · The Exhibition</p>
+        <h2 id="exhibition-title">Conduct of Exhibition: Segmented</h2>
+      </header>
+
+      <div class="zone-map reveal" role="group" aria-label="Exhibition zone map. Select a zone to list its projects.">
+        <button class="zone zone--open" type="button" data-zone="open" aria-pressed="true" aria-controls="zone-list">
+          <span class="zone__tag">Zone</span>
+          <span class="zone__name">NON-CLASSIFIED</span>
+          <span class="zone__venue">DISCourse</span>
+          <span class="zone__count" aria-hidden="true">5</span>
+        </button>
+        <div class="barrier" aria-label="ACCESS CONTROL" role="img">
+          <span class="barrier__field" aria-hidden="true"></span>
+          <span class="barrier__label">ACCESS CONTROL</span>
+        </div>
+        <button class="zone zone--secure" type="button" data-zone="secure" aria-pressed="false" aria-controls="zone-list">
+          <span class="zone__tag">Zone</span>
+          <span class="zone__name">CLASSIFIED</span>
+          <span class="zone__venue">APEX Mess</span>
+          <span class="zone__count" aria-hidden="true">4</span>
+        </button>
+      </div>
+
+      <div class="zone-list hud reveal" id="zone-list" aria-live="polite">
+        <div class="zone-list__panel" data-zone-panel="open">
+          <h3>Non-Classified Zone · DISCourse</h3>
+          <ul></ul>
+        </div>
+        <div class="zone-list__panel" data-zone-panel="secure" hidden>
+          <h3>Classified Zone · APEX Mess</h3>
+          <ul></ul>
+        </div>
+      </div>
+
+      <p class="concurrent reveal">Both zones will run concurrently, separated by access control. (DISCourse &amp; Mess)</p>
+
+      <div class="exhibit-detail">
+        <div class="ratings hud reveal">
+          <p class="ratings__legend">More <span class="dot dot--on" aria-hidden="true"></span> = More Favourable</p>
+          <ul class="meters">
+            <li class="meter" data-score="3"><span class="meter__label">Security and access control</span><span class="meter__dots" role="img" aria-label="3 out of 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li class="meter" data-score="5"><span class="meter__label">Guest flow and experience</span><span class="meter__dots" role="img" aria-label="5 out of 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li class="meter" data-score="5"><span class="meter__label">Event duration (shorter is better)</span><span class="meter__dots" role="img" aria-label="5 out of 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li class="meter" data-score="2"><span class="meter__label">Venue and manpower needs</span><span class="meter__dots" role="img" aria-label="2 out of 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li class="meter" data-score="4"><span class="meter__label">Guests who see every project</span><span class="meter__dots" role="img" aria-label="4 out of 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
+        </div>
+        <ul class="keypoints">
+          <li class="keypoint hud reveal" style="--i:0">This format will require lesser manpower to work with, and shorter event duration.</li>
+          <li class="keypoint hud reveal" style="--i:1">Structured to provide all guests with maximum exposure to the projects.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 5. THE PROJECTS ================= -->
+    <section class="section section--projects" id="projects" aria-labelledby="projects-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">04 · The Projects</p>
+        <h2 id="projects-title">List of Projects</h2>
+        <ul class="legend" aria-label="Planet colour by category">
+          <li><span class="legend__swatch cat-ops" aria-hidden="true"></span>Ops</li>
+          <li><span class="legend__swatch cat-training" aria-hidden="true"></span>Training</li>
+          <li><span class="legend__swatch cat-safety" aria-hidden="true"></span>Safety</li>
+          <li><span class="legend__swatch cat-admin" aria-hidden="true"></span>Admin</li>
+        </ul>
+      </header>
+
+      <!-- Project jumper: progress + mini orbit map -->
+      <nav class="jumper" id="jumper" aria-label="Project jumper">
+        <p class="jumper__count" aria-live="polite"><b id="jumper-current">01</b> / <span id="jumper-total">00</span></p>
+        <div class="jumper__orbit" id="jumper-orbit"></div>
+      </nav>
+
+      <div class="journey" id="journey">
+        <!-- Project cards are built from js/projects-data.js (edit projects there) -->
+        <noscript><p class="journey__group">Enable JavaScript to view the project list.</p></noscript>
+      </div>
+
+      <!-- Manifest: the same data as real tables -->
+      <div class="manifest" id="manifest"><!-- tables built from js/projects-data.js --></div>
+    </section>
+
+    <!-- ================= 6. THE GUEST EXPERIENCE ================= -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">05 · Experience</p>
+        <h2 id="experience-title">The Guest Experience</h2>
+      </header>
+      <div class="exp-grid">
+        <article class="exp-card hud reveal" style="--i:0">
+          <span class="exp-card__icon icon-buffet" aria-hidden="true"></span>
+          <h3>Tea Break Buffet Line</h3>
+          <p>Tea break-buffet line will be set-up, so guests can keep moving through the exhibits instead of pausing for a seated break.</p>
+        </article>
+        <article class="exp-card hud reveal" style="--i:1">
+          <span class="exp-card__icon icon-gift" aria-hidden="true"></span>
+          <h3>Publicity Initiative</h3>
+          <p>A tech-themed merchandise that can carry the event mark and the Impact to the Edge theme.</p>
+          <a class="text-link" href="#door-gift">Door Gift: NFC Keychain <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="exp-card hud reveal" style="--i:2">
+          <span class="exp-card__icon icon-vote" aria-hidden="true"></span>
+          <h3>Favourite Project Vote</h3>
+          <p>Each guest gets a chance to vote! The winner will take home an exciting special hamper pack</p>
+        </article>
+        <article class="exp-card hud reveal" style="--i:3">
+          <span class="exp-card__icon icon-photo" aria-hidden="true"></span>
+          <h3>A Journey in Pictures</h3>
+          <p>Highlights of the WY's innovation efforts will be displayed in a photo montage that will be looping in the background.</p>
+        </article>
+      </div>
+      <ul class="pillars">
+        <li class="pillar reveal" style="--i:0"><b>Moving</b><span>Guests stay on their feet</span></li>
+        <li class="pillar reveal" style="--i:1"><b>Memorable</b><span>A takeaway tied to the theme</span></li>
+        <li class="pillar reveal" style="--i:2"><b>Engaged</b><span>Live voting and a visual innovation recap</span></li>
+      </ul>
+    </section>
+
+    <!-- ================= 7. DOOR GIFT: NFC KEYCHAIN ================= -->
+    <section class="section" id="door-gift" aria-labelledby="gift-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">06 · Door Gift</p>
+        <h2 id="gift-title">Door Gift: NFC Keychain</h2>
+      </header>
+      <div class="gift">
+        <div class="gift__viewer hud reveal" id="gift-viewer">
+          <canvas id="keychain-canvas" aria-hidden="true"></canvas>
+          <!-- Fallback image (shown when WebGL is unavailable). To swap, replace assets/images/nfc-keychain.png -->
+          <img class="gift__fallback" id="keychain-fallback" src="assets/images/nfc-keychain.png" alt="NFC Keychain door gift" loading="lazy">
+          <p class="gift__hint" id="keychain-hint" aria-hidden="true">Drag to spin</p>
+        </div>
+        <div class="gift__info">
+          <div class="hud gift__card reveal" style="--i:0">
+            <h3>NFC Keychain</h3>
+            <p>A smart and practical keychain that provides quick access to event content and resources.</p>
+          </div>
+          <div class="hud gift__card gift__card--hl reveal" style="--i:1">
+            <h3>Digital Enablement</h3>
+            <p>Drives seamless and connected experiences, showcasing the use of digital solutions for greater efficiency and accessibility.</p>
+          </div>
+          <ul class="meters meters--gift hud reveal" style="--i:2">
+            <li class="meter" data-score="5"><span class="meter__label">Practicality / Usage</span><span class="meter__dots" role="img" aria-label="5 out of 5"><i></i><i></i><i></i><i></i><i></i></span><span class="meter__num">5/5</span></li>
+            <li class="meter" data-score="4"><span class="meter__label">Engagement / Novelty</span><span class="meter__dots" role="img" aria-label="4 out of 5"><i></i><i></i><i></i><i></i><i></i></span><span class="meter__num">4/5</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. CERTIFICATES ================= -->
+    <section class="section" id="certificates" aria-labelledby="cert-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">07 · Recognition</p>
+        <h2 id="cert-title">Certificates</h2>
+      </header>
+      <p class="cert-statement reveal">Tier 1 projects that's endorsed at CC will be awarded certificate of conferment presented by Comd</p>
+      <figure class="cert hud reveal">
+        <button class="cert__open" type="button" id="cert-open" aria-label="Open sample certificate full screen">
+          <!-- ===== CERTIFICATE IMAGE: to update, replace the file or change this src ONLY ===== -->
+          <img id="certificate-image" src="assets/images/certificate.png" alt="Sample certificate of conferment" loading="lazy">
+        </button>
+        <figcaption>Certificates shown are samples</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= 9. PROGRAMME FLOW ================= -->
+    <section class="section" id="programme" aria-labelledby="prog-title">
+      <header class="section__head reveal">
+        <p class="eyebrow">08 · Programme</p>
+        <h2 id="prog-title">Broad Programme Flow: Sequence of Events</h2>
+      </header>
+
+      <div class="timeline" id="timeline">
+        <svg class="timeline__arc" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="arc-base" d="M0 200 Q500 -40 1000 200" />
+          <path class="arc-lit" id="arc-lit" d="M0 200 Q500 -40 1000 200" />
+        </svg>
+        <div class="timeline__rail" aria-hidden="true"><i class="timeline__rail-lit" id="rail-lit"></i></div>
+        <div class="comet" id="timeline-comet" aria-hidden="true"><i></i></div>
+
+        <table class="slots" aria-describedby="prog-title">
+          <caption class="sr-only">Broad Programme Flow: Sequence of Events</caption>
+          <thead class="sr-only"><tr><th scope="col">Time</th><th scope="col">Event</th></tr></thead>
+          <tbody>
+            <tr class="slot" data-time="1400"><th scope="row" class="slot__time">1400H</th><td class="slot__event">Arrival of ACER personnel / Free &amp; Easy</td></tr>
+            <tr class="slot" data-time="1410"><th scope="row" class="slot__time">1410H</th><td class="slot__event">Tea Break (Buffet)<em class="slot__note">PM Shift will be come up after HOTO</em></td></tr>
+            <tr class="slot" data-time="1600"><th scope="row" class="slot__time">1600H</th><td class="slot__event">Arrival of Comd ACER</td></tr>
+            <tr class="slot" data-time="1615"><th scope="row" class="slot__time">1615H</th><td class="slot__event">Certificate Presentation / Closing Speech by Comd ACER</td></tr>
+            <tr class="slot" data-time="1700"><th scope="row" class="slot__time">1700H</th><td class="slot__event">End of Event</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="steps" aria-label="Guest journey">
+        <li class="step reveal" style="--i:0"><span class="step__no">1</span><span class="step__txt">Arrive</span></li>
+        <li class="step reveal" style="--i:1"><span class="step__no">2</span><span class="step__txt">Explore + Tea Break</span></li>
+        <li class="step reveal" style="--i:2"><span class="step__no">3</span><span class="step__txt">Vote</span></li>
+        <li class="step reveal" style="--i:3"><span class="step__no">4</span><span class="step__txt">Presentation of certificates and closing speech by Comd Acer</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- ================= 10. FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <img class="footer__logo" src="assets/images/logo.png" alt="ACER Innovation Symposium 2027" loading="lazy" width="1600" height="821">
+      <img class="footer__wordmark" src="assets/images/innovation-wordmark.png" alt="ACER Innovation — Impact to the Edge" loading="lazy" width="900" height="380">
+      <p class="footer__theme">Impact to the Edge</p>
+      <p class="footer__org">DIGITAL &amp; INTELLIGENCE SERVICE</p>
+      <a class="footer__top" href="#hero"><span aria-hidden="true">↑</span> Back to top</a>
+      <p class="footer__marking">RESTRICTED</p>
+    </div>
+  </footer>
+
+  <!-- Certificate lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sample certificate, full screen" hidden>
+    <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <img class="lightbox__img" id="lightbox-img" alt="Sample certificate of conferment">
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/universe.js"></script>
+  <script src="js/keychain3d.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
