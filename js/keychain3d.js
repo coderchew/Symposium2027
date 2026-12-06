@@ -34,8 +34,8 @@
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 0.35, 8.6);
-  camera.lookAt(0, 0.35, 0);
+  camera.position.set(0, 0.8, 9.6);
+  camera.lookAt(0, 0.8, 0);
 
   /* ---------- procedural environment for the metal parts ---------- */
   (function () {
@@ -61,29 +61,20 @@
   var key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 4, 5); scene.add(key);
   var warm = new THREE.PointLight(0xff7300, 1.2, 20); warm.position.set(-4, -1, 3); scene.add(warm);
 
-  /* ---------- tag shape: rounded rectangle with a top tab and hole ---------- */
-  var TW = 3.4, TH = 2.1, R = 0.38, TAB_W = 0.62, TAB_H = 0.42;
-  var x0 = -TW / 2, x1 = TW / 2, y0 = -TH / 2, y1 = TH / 2;
+  /* ---------- tag shape: die-cut silhouette that hugs the logo (traced from logo.png's outline) ---------- */
+  var SIL = { w: 1600, h: 971, pad: 150, hole: [800, 48], holeR: 26, pts: [[755,10],[841,10],[854,15],[863,38],[865,77],[906,170],[920,185],[986,206],[1021,221],[1110,270],[1216,280],[1305,296],[1359,314],[1396,341],[1410,359],[1413,376],[1406,392],[1385,416],[1384,424],[1392,431],[1417,437],[1436,446],[1453,462],[1456,473],[1447,495],[1409,524],[1412,542],[1402,559],[1407,582],[1392,604],[1392,612],[1401,619],[1482,645],[1492,646],[1499,638],[1497,627],[1466,587],[1471,578],[1481,577],[1508,601],[1523,620],[1530,635],[1536,664],[1576,689],[1588,705],[1587,758],[1579,766],[1550,783],[1548,805],[1528,826],[1501,841],[1477,839],[1460,848],[1429,852],[1392,874],[1338,860],[1208,860],[1196,863],[1178,881],[1170,885],[1080,885],[1049,896],[1010,896],[989,890],[963,890],[928,908],[830,944],[808,959],[795,960],[785,958],[766,943],[661,905],[636,890],[605,890],[583,896],[544,896],[517,885],[428,884],[402,864],[392,860],[242,861],[148,849],[116,828],[73,807],[17,761],[10,746],[12,701],[34,680],[81,653],[83,636],[89,622],[84,598],[98,577],[147,535],[227,491],[325,448],[335,447],[353,453],[382,437],[388,429],[396,403],[382,386],[361,371],[359,364],[363,357],[385,345],[421,344],[433,339],[497,276],[542,241],[588,215],[628,196],[649,180],[692,166],[702,152],[736,75],[736,43],[740,24],[747,14]] };
+  var K = 4.0 / SIL.w;                       // px -> world units (tag is 4 units wide)
+  function WX(px) { return (px - SIL.w / 2) * K; }
+  function WY(py) { return (SIL.h / 2 - py) * K; }
   var shape = new THREE.Shape();
-  shape.moveTo(x0 + R, y0);
-  shape.lineTo(x1 - R, y0);
-  shape.quadraticCurveTo(x1, y0, x1, y0 + R);
-  shape.lineTo(x1, y1 - R);
-  shape.quadraticCurveTo(x1, y1, x1 - R, y1);
-  shape.lineTo(TAB_W / 2 + 0.12, y1);
-  shape.quadraticCurveTo(TAB_W / 2, y1, TAB_W / 2, y1 + 0.12);
-  shape.lineTo(TAB_W / 2, y1 + TAB_H - TAB_W / 2);
-  shape.absarc(0, y1 + TAB_H - TAB_W / 2, TAB_W / 2, 0, Math.PI, false);
-  shape.lineTo(-TAB_W / 2, y1 + 0.12);
-  shape.quadraticCurveTo(-TAB_W / 2, y1, -TAB_W / 2 - 0.12, y1);
-  shape.lineTo(x0 + R, y1);
-  shape.quadraticCurveTo(x0, y1, x0, y1 - R);
-  shape.lineTo(x0, y0 + R);
-  shape.quadraticCurveTo(x0, y0, x0 + R, y0);
-  var holeY = y1 + TAB_H - TAB_W / 2;
+  SIL.pts.forEach(function (p, i) { if (i) shape.lineTo(WX(p[0]), WY(p[1])); else shape.moveTo(WX(p[0]), WY(p[1])); });
+  shape.closePath();
+  var holeY = WY(SIL.hole[1]);
   var hole = new THREE.Path();
-  hole.absarc(0, holeY, 0.13, 0, Math.PI * 2, true);
+  hole.absarc(WX(SIL.hole[0]), holeY, SIL.holeR * K, 0, Math.PI * 2, true);
   shape.holes.push(hole);
+  var x0 = -Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; x0 = Infinity;
+  SIL.pts.forEach(function (p) { x0 = Math.min(x0, WX(p[0])); x1 = Math.max(x1, WX(p[0])); y0 = Math.min(y0, WY(p[1])); y1 = Math.max(y1, WY(p[1])); });
 
   var DEPTH = 0.14, BEVEL = 0.035;
   var bodyGeo = new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL, bevelSegments: 4, curveSegments: 24 });
@@ -92,7 +83,7 @@
   var tag = new THREE.Mesh(bodyGeo, edgeMat);
 
   /* ---------- face textures (canvas) ---------- */
-  var BX0 = x0, BX1 = x1, BY0 = y0, BY1 = y1 + TAB_H;   // shape bounds
+  var BX0 = x0, BX1 = x1, BY0 = y0, BY1 = y1;   // shape bounds
   var BW = BX1 - BX0, BH = BY1 - BY0;
   var TEX_W = 1024, TEX_H = Math.round(TEX_W * BH / BW);
 
@@ -117,66 +108,28 @@
     g.clip();
     return { X: X, Y: Y, sx: sx, sy: sy };
   }
+  var logoImg = null;
   function drawFront(c) {
     var g = c.getContext('2d');
     g.clearRect(0, 0, TEX_W, TEX_H);
     g.save();
     var m = tagClip(g);
     var cx = TEX_W / 2, top = m.Y(y1), bottom = m.Y(y0), h = bottom - top;
-    // deep space
-    var bg = g.createRadialGradient(cx, top + h * 0.35, 10, cx, top + h * 0.5, TEX_W * 0.7);
-    bg.addColorStop(0, '#13224f'); bg.addColorStop(0.55, '#070c22'); bg.addColorStop(1, '#020309');
+    // deep-space backing so the glowing logo pops like the printed keychain
+    var bg = g.createRadialGradient(cx, top + h * 0.5, 10, cx, top + h * 0.5, TEX_W * 0.7);
+    bg.addColorStop(0, '#0d1a40'); bg.addColorStop(0.6, '#050a1c'); bg.addColorStop(1, '#010206');
     g.fillStyle = bg; g.fillRect(0, 0, TEX_W, TEX_H);
-    // stars
-    for (var i = 0; i < 160; i++) {
-      g.fillStyle = 'rgba(234,242,255,' + (0.2 + Math.random() * 0.7) + ')';
-      g.fillRect(Math.random() * TEX_W, Math.random() * TEX_H, Math.random() < 0.9 ? 1.5 : 3, Math.random() < 0.9 ? 1.5 : 3);
+    for (var i = 0; i < 120; i++) {
+      g.fillStyle = 'rgba(234,242,255,' + (0.15 + Math.random() * 0.6) + ')';
+      g.fillRect(Math.random() * TEX_W, Math.random() * TEX_H, 1.5, 1.5);
     }
-    // planet horizon + sunburst
-    var hy = top + h * 0.47;
-    g.save();
-    g.beginPath(); g.ellipse(cx, hy + TEX_W * 0.62, TEX_W * 0.72, TEX_W * 0.62, 0, Math.PI, 0); g.closePath();
-    var pg = g.createLinearGradient(0, hy, 0, hy + h * 0.5);
-    pg.addColorStop(0, '#2f8bff'); pg.addColorStop(0.08, '#0d2a66'); pg.addColorStop(1, '#030612');
-    g.fillStyle = pg; g.fill();
-    g.restore();
-    g.globalCompositeOperation = 'lighter';
-    var sun = g.createRadialGradient(cx, hy, 0, cx, hy, TEX_W * 0.17);
-    sun.addColorStop(0, 'rgba(255,240,200,0.95)'); sun.addColorStop(0.18, 'rgba(245,185,65,0.55)'); sun.addColorStop(1, 'rgba(255,115,0,0)');
-    g.fillStyle = sun; g.fillRect(0, 0, TEX_W, TEX_H);
-    g.strokeStyle = 'rgba(255,217,138,0.25)'; g.lineWidth = 1.5;
-    for (var r = 0; r < 26; r++) {
-      var a = Math.PI + (r / 25) * Math.PI;
-      g.beginPath(); g.moveTo(cx, hy); g.lineTo(cx + Math.cos(a) * TEX_W * 0.24, hy + Math.sin(a) * TEX_W * 0.24); g.stroke();
+    // the exact logo image, centred on the tag body
+    if (logoImg && logoImg.naturalWidth) {
+      // logo.png sits in the silhouette's px frame: below the key-ring ear (pad rows)
+      var lx = m.X(WX(0)), lw = m.X(WX(SIL.w)) - lx, ly = m.Y(WY(SIL.pad)), lh = m.Y(WY(SIL.h)) - ly;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(logoImg, lx, ly, lw, lh);
     }
-    g.globalCompositeOperation = 'source-over';
-    // gold orbital rings
-    g.strokeStyle = 'rgba(245,185,65,0.9)'; g.lineWidth = 4;
-    g.beginPath(); g.ellipse(cx, top + h * 0.29, TEX_W * 0.1, TEX_W * 0.1, 0, 0, Math.PI * 2); g.stroke();
-    g.lineWidth = 2.5;
-    g.beginPath(); g.ellipse(cx, top + h * 0.44, TEX_W * 0.44, h * 0.07, -0.06, 0, Math.PI * 2); g.stroke();
-    // wordmark
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#eaf2ff';
-    g.font = '500 ' + Math.round(TEX_W * 0.042) + 'px Orbitron, sans-serif';
-    spaced(g, 'ACER INNOVATION', cx, top + h * 0.6, TEX_W * 0.012);
-    var big = Math.round(TEX_W * 0.118);
-    g.font = '900 ' + big + 'px Orbitron, sans-serif';
-    var chrome = g.createLinearGradient(0, top + h * 0.66, 0, top + h * 0.82);
-    chrome.addColorStop(0, '#ffffff'); chrome.addColorStop(0.45, '#cfe0f5'); chrome.addColorStop(0.55, '#6f8bb5'); chrome.addColorStop(1, '#f2f7ff');
-    g.shadowColor = 'rgba(47,139,255,0.9)'; g.shadowBlur = 24;
-    g.fillStyle = chrome;
-    g.fillText('SYMPOSIUM', cx, top + h * 0.74);
-    g.shadowBlur = 0;
-    g.font = '700 ' + Math.round(TEX_W * 0.05) + 'px Orbitron, sans-serif';
-    g.fillStyle = '#eaf2ff';
-    spaced(g, '2027', cx, top + h * 0.86, TEX_W * 0.03);
-    // theme
-    g.font = '500 ' + Math.round(TEX_W * 0.026) + 'px Orbitron, sans-serif';
-    g.fillStyle = '#7cc4ff';
-    spaced(g, 'IMPACT TO THE EDGE', cx, top + h * 0.95, TEX_W * 0.012);
-    // NFC mark
-    nfcIcon(g, TEX_W * 0.88, top + h * 0.14, TEX_W * 0.06, '#3ff0ff', 5);
     g.restore();
     // gold rim inside the edge
     g.save(); tagClip(g);
@@ -238,6 +191,12 @@
       dirty = true;
     }).catch(function () {});
   }
+  // load the logo from an inline data URI (same-origin, so WebGL may use it even from file://)
+  if (window.ACER_KEYCHAIN_LOGO) {
+    var li = new Image();
+    li.onload = function () { logoImg = li; drawFront(frontCanvas); frontTex.needsUpdate = true; dirty = true; };
+    li.src = window.ACER_KEYCHAIN_LOGO;
+  }
   var faceGeo = new THREE.ShapeGeometry(shape, 24);
   var frontMat = new THREE.MeshStandardMaterial({ map: frontTex, emissiveMap: frontTex, emissive: 0xffffff, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.15 });
   var backMat = new THREE.MeshStandardMaterial({ map: backTex, emissiveMap: backTex, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.15 });
@@ -249,17 +208,29 @@
 
   /* ---------- metal: jump ring (clasp) + key ring ---------- */
   var metal = new THREE.MeshStandardMaterial({ color: 0xe4e8ee, metalness: 1, roughness: 0.2 });
-  var jump = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.04, 16, 48), metal);
+  // small jump ring that passes through the tag's hole
+  var jump = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 14, 40), metal);
   jump.rotation.y = Math.PI / 2;
-  jump.position.set(0, holeY + 0.2 - 0.13 + 0.02, 0);
+  jump.position.set(0, holeY + 0.1, 0);
+  // short chain of interlocking links (alternating 90 degrees), hooked on the jump ring
+  var chain = new THREE.Group();
+  var LINK_RY = 0.12, PITCH = 0.18, LINKS = 4;
+  for (var li2 = 0; li2 < LINKS; li2++) {
+    var link = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.022, 12, 36), metal);
+    link.scale.y = LINK_RY / 0.075;
+    if (li2 % 2) link.rotation.y = Math.PI / 2;
+    link.position.set(0, holeY + 0.3 + li2 * PITCH, 0);
+    chain.add(link);
+  }
+  var chainTop = holeY + 0.3 + (LINKS - 1) * PITCH + LINK_RY;
   var keyRing = new THREE.Group();
-  var ringR = 0.66;
-  var ringMain = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.06, 18, 96, Math.PI * 2 - 0.25), metal);
+  var ringR = 0.56;
+  var ringMain = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.05, 18, 96, Math.PI * 2 - 0.25), metal);
   ringMain.rotation.z = -Math.PI / 2 + 0.12;
-  var ringSecond = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.06, 18, 96, Math.PI * 1.1), metal);
-  ringSecond.position.z = 0.1; ringSecond.rotation.z = Math.PI * 0.2;
+  var ringSecond = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.05, 18, 96, Math.PI * 1.1), metal);
+  ringSecond.position.z = 0.09; ringSecond.rotation.z = Math.PI * 0.2;
   keyRing.add(ringMain); keyRing.add(ringSecond);
-  keyRing.position.set(0, jump.position.y + 0.2 + ringR - 0.05, 0);
+  keyRing.position.set(0, chainTop + ringR - 0.04, 0);
 
   /* ---------- NFC signal pulses ---------- */
   var pulses = [];
@@ -277,7 +248,7 @@
   backPulses.children.forEach(function (c, i) { c.material = pulses[i].material; });
 
   var keychain = new THREE.Group();
-  keychain.add(tag, front, back, jump, keyRing, pulseGroup, backPulses);
+  keychain.add(tag, front, back, jump, chain, keyRing, pulseGroup, backPulses);
   keychain.position.y = -0.25;
   var pivot = new THREE.Group();
   pivot.add(keychain);
@@ -301,7 +272,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the whole keychain in frame on narrow viewers
-    camera.position.z = camera.aspect < 1 ? 8.6 / Math.max(camera.aspect, 0.55) : 8.6;
+    camera.position.z = camera.aspect < 1 ? 9.6 / Math.max(camera.aspect, 0.55) : 9.6;
     camera.updateProjectionMatrix();
     dirty = true;
   }
@@ -352,10 +323,10 @@
       keychain.position.y = -0.25 + Math.sin(t * 1.1) * 0.08;
       keychain.rotation.x = Math.sin(t * 0.7) * 0.08;
       keychain.rotation.z = Math.sin(t * 0.9) * 0.04;
-      keyRing.rotation.x = Math.sin(t * 1.3) * 0.25;
+      keyRing.rotation.x = Math.sin(t * 1.3) * 0.08;
       for (var i = 0; i < pulses.length; i++) {
         var ph = ((t * 0.42) + pulses[i].userData.phase) % 1;
-        var s = 0.6 + ph * 2.4;
+        var s = 0.5 + ph * 1.5;
         pulses[i].scale.set(s, s * 0.72, 1);
         backPulses.children[i].scale.copy(pulses[i].scale);
         pulses[i].material.opacity = Math.sin(ph * Math.PI) * 0.4;
