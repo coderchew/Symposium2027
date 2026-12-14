@@ -151,15 +151,12 @@
     g.strokeStyle = 'rgba(136,139,141,0.18)'; g.lineWidth = 1;
     for (var x = 0; x < TEX_W; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, TEX_H); g.stroke(); }
     for (var y = 0; y < TEX_H; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(TEX_W, y); g.stroke(); }
-    nfcIcon(g, cx + TEX_W * 0.08, top + h * 0.42, TEX_W * 0.2, '#3ff0ff', 12);
+    nfcIcon(g, cx + TEX_W * 0.038, top + h * 0.48, TEX_W * 0.2, '#3ff0ff', 12);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = '900 ' + Math.round(TEX_W * 0.06) + 'px Orbitron, sans-serif';
     g.fillStyle = '#ff7300'; g.shadowColor = 'rgba(255,115,0,0.8)'; g.shadowBlur = 18;
-    spaced(g, 'NFC', cx, top + h * 0.75, TEX_W * 0.03);
+    spaced(g, 'NFC', cx, top + h * 0.82, TEX_W * 0.03);
     g.shadowBlur = 0;
-    g.font = '500 ' + Math.round(TEX_W * 0.03) + 'px Orbitron, sans-serif';
-    g.fillStyle = '#eaf2ff';
-    spaced(g, 'IMPACT TO THE EDGE', cx, top + h * 0.9, TEX_W * 0.012);
     g.restore();
   }
   function spaced(g, text, cx, cy, sp) {

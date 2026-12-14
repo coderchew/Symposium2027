@@ -48,9 +48,8 @@
         <li><a href="#exhibition">Exhibition</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#door-gift">Door Gift</a></li>
-        <li><a href="#certificates">Certificates</a></li>
         <li><a href="#programme">Programme</a></li>
+        <li><a href="#door-gift">Publicity</a></li>
       </ul>
     </nav>
   </header>
@@ -68,7 +67,7 @@
         </div>
       </div>
 
-      <p class="hero__theme" id="hero-theme"><span>Impact to the Edge</span></p>
+      <p class="hero__theme"><span>Impact to the Edge</span></p>
 
       <div class="countdown" id="countdown" aria-live="polite">
         <p class="countdown__date" id="countdown-date"></p>
@@ -95,25 +94,9 @@
     <!-- ================= 2. MISSION / OBJECTIVES ================= -->
     <section class="section" id="mission" aria-labelledby="mission-title">
       <header class="section__head reveal">
-        <h2 id="mission-title">Symposium Objectives</h2>
+        <h2 id="mission-title">What to expect:</h2>
       </header>
-      <div class="mission-grid">
-        <article class="mission-card hud reveal" style="--i:0">
-          <span class="mission-card__no" aria-hidden="true">M-01</span>
-          <span class="mission-card__orb" aria-hidden="true"></span>
-          <p>To showcase formation endorsed innovation projects Tier 1 for WY26/27.</p>
-        </article>
-        <article class="mission-card hud reveal" style="--i:1">
-          <span class="mission-card__no" aria-hidden="true">M-02</span>
-          <span class="mission-card__orb" aria-hidden="true"></span>
-          <p>To showcase outcome of #HACK26 featuring top 3 winning projects.</p>
-        </article>
-        <article class="mission-card hud reveal" style="--i:2">
-          <span class="mission-card__no" aria-hidden="true">M-03</span>
-          <span class="mission-card__orb" aria-hidden="true"></span>
-          <p>To recognise innovators' efforts in their innovation projects</p>
-        </article>
-      </div>
+      <p class="mission-text reveal">The symposium showcases formation endorsed innovation projects Tier 1 for WY26/27, along with the outcome of #HACK26 featuring the top 3 winning projects. It is also an occasion to recognise innovators' efforts in their innovation projects.</p>
     </section>
 
     <!-- ================= 3. BY THE NUMBERS ================= -->
@@ -195,9 +178,6 @@
         <!-- Project cards are built from js/projects-data.js (edit projects there) -->
         <noscript><p class="journey__group">Enable JavaScript to view the project list.</p></noscript>
       </div>
-
-      <!-- Manifest: the same data as real tables -->
-      <div class="manifest" id="manifest"><!-- tables built from js/projects-data.js --></div>
     </section>
 
     <!-- ================= 6. THE GUEST EXPERIENCE ================= -->
@@ -205,62 +185,25 @@
       <header class="section__head reveal">
         <h2 id="experience-title">The Guest Experience</h2>
       </header>
-      <div class="exp-grid">
-        <article class="exp-card hud reveal" style="--i:0">
-          <span class="exp-card__icon icon-vote" aria-hidden="true"></span>
-          <h3>Favourite Project Vote</h3>
-          <p>Each guest gets a chance to vote! The winner will take home an exciting special hamper pack</p>
-        </article>
-        <article class="exp-card hud reveal" style="--i:1">
-          <span class="exp-card__icon icon-photo" aria-hidden="true"></span>
-          <h3>A Journey in Pictures</h3>
-          <p>Highlights of the WY's innovation efforts will be displayed in a photo montage that will be looping in the background.</p>
-        </article>
-      </div>
-      <ul class="pillars">
-        <li class="pillar reveal" style="--i:0"><b>Moving</b><span>Guests stay on their feet</span></li>
-        <li class="pillar reveal" style="--i:1"><b>Memorable</b><span>A takeaway tied to the theme</span></li>
-        <li class="pillar reveal" style="--i:2"><b>Engaged</b><span>Live voting and a visual innovation recap</span></li>
-      </ul>
-    </section>
-
-    <!-- ================= 7. DOOR GIFT: NFC KEYCHAIN ================= -->
-    <section class="section" id="door-gift" aria-labelledby="gift-title">
-      <header class="section__head reveal">
-        <h2 id="gift-title">Door Gift: NFC Keychain</h2>
-      </header>
-      <div class="gift">
-        <div class="gift__viewer hud reveal" id="gift-viewer">
-          <canvas id="keychain-canvas" aria-hidden="true"></canvas>
-          <!-- Fallback image (shown when WebGL is unavailable). To swap, replace assets/images/nfc-keychain.png -->
-          <img class="gift__fallback" id="keychain-fallback" src="assets/images/nfc-keychain.png" alt="NFC Keychain door gift" loading="lazy">
-          <p class="gift__hint" id="keychain-hint" aria-hidden="true">Drag to spin</p>
-        </div>
-        <div class="gift__info">
-          <div class="hud gift__card reveal" style="--i:0">
-            <h3>NFC Keychain</h3>
-            <p>A smart and practical keychain that provides quick access to event content and resources.</p>
+      <div class="vote reveal">
+        <div class="vote__card hud">
+          <div class="vote__stage" aria-hidden="true">
+            <span class="vote__ring vote__ring--1"></span>
+            <span class="vote__ring vote__ring--2"></span>
+            <span class="vote__ring vote__ring--3"></span>
+            <span class="vote__sparks"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i></span>
+            <span class="vote__orb"><svg class="vote__icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.2 2.9 10.4c-1 .4-.95 1.7.1 2l4.6 1.4 1.8 5.6c.3.8 1.2 1 1.8.4l2.5-2.4 4.8 3.5c.7.5 1.6.1 1.8-.7L23.3 4.9c.2-1-.8-1.9-1.7-1.7zM9.4 13.6l9-6.6c.2-.2.4.1.2.3l-7.2 7.3-.3 3z"/></svg></span>
+          </div>
+          <div class="vote__body">
+            <h3 class="vote__title">Favourite Project Vote</h3>
+            <span class="vote__rule" aria-hidden="true"></span>
+            <p class="vote__text">Each guest gets a chance to vote! The winner will take home an exciting special hamper pack</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 8. CERTIFICATES ================= -->
-    <section class="section" id="certificates" aria-labelledby="cert-title">
-      <header class="section__head reveal">
-        <h2 id="cert-title">Certificates</h2>
-      </header>
-      <p class="cert-statement reveal">Tier 1 projects that's endorsed at CC will be awarded certificate of conferment presented by Comd</p>
-      <figure class="cert hud reveal">
-        <button class="cert__open" type="button" id="cert-open" aria-label="Open sample certificate full screen">
-          <!-- ===== CERTIFICATE IMAGE: to update, replace the file or change this src ONLY ===== -->
-          <img id="certificate-image" src="assets/images/certificate.png" alt="Sample certificate of conferment" loading="lazy">
-        </button>
-        <figcaption>Certificates shown are samples</figcaption>
-      </figure>
-    </section>
-
-    <!-- ================= 9. PROGRAMME FLOW ================= -->
+    <!-- ================= 7. PROGRAMME FLOW ================= -->
     <section class="section" id="programme" aria-labelledby="prog-title">
       <header class="section__head reveal">
         <h2 id="prog-title">Broad Programme Flow: Sequence of Events</h2>
@@ -294,9 +237,41 @@
         <li class="step reveal" style="--i:3"><span class="step__no">4</span><span class="step__txt"><b>Certificate Presentation</b><small>Tier 1 projects are conferred</small></span></li>
       </ol>
     </section>
+
+    <!-- ================= 8. PUBLICITY INITIATIVE: NFC KEYCHAIN ================= -->
+    <section class="section" id="door-gift" aria-labelledby="gift-title">
+      <header class="section__head reveal">
+        <h2 id="gift-title">Publicity Initiative: NFC Keychain</h2>
+      </header>
+      <div class="gift">
+        <div class="gift__viewer hud reveal" id="gift-viewer">
+          <!-- Decorative museum-stage layers (behind the canvas) -->
+          <span class="gift__beam" aria-hidden="true"></span>
+          <span class="gift__orbit gift__orbit--1" aria-hidden="true"></span>
+          <span class="gift__orbit gift__orbit--2" aria-hidden="true"></span>
+          <span class="gift__floor" aria-hidden="true"></span>
+          <span class="gift__dust" aria-hidden="true"></span>
+          <canvas id="keychain-canvas" aria-hidden="true"></canvas>
+          <!-- Fallback image (shown when WebGL is unavailable). To swap, replace assets/images/nfc-keychain.png -->
+          <img class="gift__fallback" src="assets/images/nfc-keychain.png" alt="NFC Keychain publicity initiative" loading="lazy">
+          <p class="gift__hint" id="keychain-hint" aria-hidden="true">Drag to spin</p>
+        </div>
+        <!-- Museum-style exhibit label, overlaid beside the artifact on wide screens -->
+        <div class="gift__plaque">
+          <div class="gift__card reveal" style="--i:2">
+            <h3>NFC Keychain</h3>
+            <p>A smart and practical keychain that provides quick access to event content and resources.</p>
+            <ul class="gift__chips" aria-label="Highlights">
+              <li>Quick access</li><li>Event content</li><li>Resources</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ================= 10. FOOTER ================= -->
+  <!-- ================= 9. FOOTER ================= -->
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__logos">
@@ -309,11 +284,6 @@
     </div>
   </footer>
 
-  <!-- Certificate lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sample certificate, full screen" hidden>
-    <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close">×</button>
-    <img class="lightbox__img" id="lightbox-img" alt="Sample certificate of conferment">
-  </div>
 
   <script src="js/config.js"></script>
   <script src="js/projects-data.js"></script>

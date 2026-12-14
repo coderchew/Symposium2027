@@ -4,7 +4,7 @@
    ===================================================================== */
 
 // ===== EVENT DATE: set this. Time is Singapore time (UTC+08:00) =====
-const EVENT_START = '2027-01-13T14:00:00+08:00';
+const EVENT_START = '2027-01-13T13:00:00+08:00';
 const EVENT_END   = '2027-01-13T17:00:00+08:00';
 // Replace MM (month, 01-12) and DD (day, 01-31) once the date is confirmed.
 // While the value above still contains "MM" / "DD" (or is invalid) the

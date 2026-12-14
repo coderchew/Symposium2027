@@ -1,17 +1,17 @@
 /* =====================================================================
    ACER Innovation Symposium 2027 — project data
    Edit THIS file to change the projects. Nothing in index.html needs to
-   change: the project cards, planets, jumper, tables, zone lists and the
+   change: the project cards, planets, jumper, zone lists and the
    booth counters are all built from the lists below.
 
    Each project:
-     title        Full title shown on the card and in the tables.
+     title        Full title shown on the card.
      shortTitle   (optional) Shorter name for the zone list and jumper.
      unit         (optional) Owning unit. Leave '' to hide it.
      description  Short description. Leave '' until it is ready; the card
                   hides the description area while it is empty.
      category     One of the keys in PROJECT_CATEGORIES (sets planet colour).
-     zone         One of the keys in PROJECT_ZONES (sets location + zone).
+     zone         One of the keys in PROJECT_ZONES (sets the zone badge).
      tags         Extra tags shown as chips, e.g. ['AI', 'Data Analytics'].
                   Leave [] for none.
 
@@ -27,8 +27,8 @@ const PROJECT_CATEGORIES = {
 };
 
 const PROJECT_ZONES = {
-  secure: { name: 'Classified Zone',     location: 'Mess' },
-  open:   { name: 'Non-Classified Zone', location: 'DISCourse' }
+  secure: { name: 'Classified Zone' },
+  open:   { name: 'Non-Classified Zone' }
 };
 
 const PROJECT_GROUPS = [
@@ -37,7 +37,6 @@ const PROJECT_GROUPS = [
     heading: 'Tier 1 Projects (Endorsed) WY 26/27',
     cardTag: 'Tier 1 · Endorsed',
     cardLabel: 'Tier 1 project',          // screen-reader label prefix
-    titleColumn: 'Project Title',         // table column heading
     projects: [
       {
         title: 'Project Lantern',
@@ -96,7 +95,6 @@ const PROJECT_GROUPS = [
     heading: 'HACK 26 Top 3 Winners',
     cardTag: '#HACK26 Top 3',
     cardLabel: 'HACK 26 winner',
-    titleColumn: 'Team / Project Title',
     projects: [
       {
         title: 'Team 3 - Admin Hub',

@@ -16,7 +16,7 @@
 
   var IDLE_ANGLE = -32;          // degrees from straight up, like a normal arrow
   var NOSE_TO_NOZZLE = 34;       // px, where the exhaust leaves the ship
-  var CLICKABLE = 'a,button,[role="button"],label,summary,select,.zone,.cert__open,#keychain-canvas';
+  var CLICKABLE = 'a,button,[role="button"],label,summary,select,.zone,#keychain-canvas';
 
   var SHIP_SVG =
     '<svg viewBox="0 0 32 56" width="22" height="38.5" focusable="false">' +

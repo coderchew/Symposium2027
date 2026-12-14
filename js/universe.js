@@ -441,7 +441,7 @@
   }
   for (var ci = 0; ci < QUALITY_TIERS.high.maxComets + 1; ci++) comets.push(makeComet());
 
-  var tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
+  var tmpV2 = new THREE.Vector3();
   // world point at distance d in front of the camera for screen coords (px)
   function screenToWorld(x, y, d, out) {
     out = out || new THREE.Vector3();

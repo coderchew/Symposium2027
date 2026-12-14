@@ -1,6 +1,6 @@
 /* =====================================================================
    ACER Innovation Symposium 2027 — project renderer
-   Builds the project cards, jumper, manifest tables, zone lists and
+   Builds the project cards, jumper, zone lists and
    booth counters from js/projects-data.js. Runs synchronously before
    main.js and universe.js, which read the rendered .stage elements.
    No need to edit this file to change project content.
@@ -23,7 +23,7 @@
   var all = [];
   PROJECT_GROUPS.forEach(function (g) {
     (g.projects || []).forEach(function (p, i) {
-      var zone = PROJECT_ZONES[p.zone] || { name: '', location: '' };
+      var zone = PROJECT_ZONES[p.zone] || { name: '' };
       all.push({
         group: g,
         sn: i + 1,
@@ -33,10 +33,8 @@
         unit: p.unit || '',
         description: (p.description || '').trim(),
         catKey: PROJECT_CATEGORIES[p.category] ? p.category : 'ops',
-        catLabel: PROJECT_CATEGORIES[p.category] || p.category || '',
         zoneKey: p.zone,
         zoneName: zone.name,
-        location: zone.location,
         tags: (p.tags || []).filter(Boolean)
       });
     });
@@ -70,8 +68,6 @@
     if (p.description) card.appendChild(el('p', 'pcard__desc', p.description));
 
     var badges = el('div', 'pcard__badges');
-    badges.appendChild(badge('cat', p.catLabel));
-    if (p.location) badges.appendChild(badge('loc', p.location));
     if (p.zoneName) badges.appendChild(badge('zone', p.zoneName));
     card.appendChild(badges);
 
@@ -152,35 +148,6 @@
   }
   var totalEl = doc.getElementById('jumper-total');
   if (totalEl) totalEl.textContent = pad2(total);
-
-  /* ---------- Manifest tables ---------- */
-  var manifest = doc.getElementById('manifest');
-  if (manifest) {
-    manifest.textContent = '';
-    PROJECT_GROUPS.forEach(function (g) {
-      var rows = all.filter(function (p) { return p.group === g; });
-      if (!rows.length) return;
-      var hasUnit = rows.some(function (p) { return p.unit; });
-      var cols = ['S/N'].concat(hasUnit ? ['Unit'] : [], [g.titleColumn || 'Project Title', 'Category', 'Location']);
-
-      var wrap = el('div', 'table-wrap hud reveal');
-      var table = el('table');
-      table.appendChild(el('caption', null, g.heading));
-      var thead = el('thead'), hr = el('tr');
-      cols.forEach(function (c) { var th = el('th', null, c); th.scope = 'col'; hr.appendChild(th); });
-      thead.appendChild(hr); table.appendChild(thead);
-      var tbody = el('tbody');
-      rows.forEach(function (p) {
-        var tr = el('tr');
-        var cells = [p.sn].concat(hasUnit ? [p.unit] : [], [p.title, p.catLabel, p.location]);
-        cells.forEach(function (v) { tr.appendChild(el('td', null, String(v))); });
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      wrap.appendChild(table);
-      manifest.appendChild(wrap);
-    });
-  }
 
   /* ---------- Exhibition zone lists + counts ---------- */
   Object.keys(PROJECT_ZONES).forEach(function (z) {

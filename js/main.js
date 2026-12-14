@@ -1,7 +1,7 @@
 /* =====================================================================
    ACER Innovation Symposium 2027 — UI layer
    Countdown, navigation, intro, animated logo, reveals, counters,
-   zone map, project jumper, lightbox, programme timeline.
+   zone map, project jumper, programme timeline.
    Everything animates from ONE requestAnimationFrame loop (ACER.ticker).
    ===================================================================== */
 (function () {
@@ -629,13 +629,6 @@
     });
     stages.forEach(function (st) { $('.pcard', st).setAttribute('tabindex', '-1'); });
     S.projectFocus = stages.map(function () { return 0; });
-    // label manifest cells for the stacked mobile table view
-    $$('.manifest table').forEach(function (tbl) {
-      var heads = $$('thead th', tbl).map(function (th) { return th.textContent; });
-      $$('tbody tr', tbl).forEach(function (tr) {
-        $$('td', tr).forEach(function (td, i) { td.setAttribute('data-label', heads[i] || ''); });
-      });
-    });
   }
   /* ------------------------------------------------------------------
      Project snap controller
@@ -783,37 +776,6 @@
   }
 
   /* ------------------------------------------------------------------
-     Certificate lightbox
-     ------------------------------------------------------------------ */
-  function initLightbox() {
-    var openBtn = $('#cert-open'), certImg = $('#certificate-image');
-    var box = $('#lightbox'), boxImg = $('#lightbox-img'), close = $('#lightbox-close');
-    var lastFocus = null;
-    function open() {
-      // Use whatever the page's certificate <img> currently shows (single source of truth)
-      boxImg.src = certImg.currentSrc || certImg.src;
-      lastFocus = doc.activeElement;
-      box.hidden = false;
-      doc.body.style.overflow = 'hidden';
-      close.focus();
-    }
-    function shut() {
-      if (box.hidden) return;
-      box.hidden = true;
-      doc.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    }
-    openBtn.addEventListener('click', open);
-    close.addEventListener('click', shut);
-    box.addEventListener('click', function (e) { if (e.target !== boxImg) shut(); });
-    doc.addEventListener('keydown', function (e) {
-      if (box.hidden) return;
-      if (e.key === 'Escape') { e.preventDefault(); shut(); }
-      if (e.key === 'Tab') { e.preventDefault(); close.focus(); } // focus trap (only one control)
-    });
-  }
-
-  /* ------------------------------------------------------------------
      Programme timeline: arc path (desktop) / rail (mobile) + comet
      ------------------------------------------------------------------ */
   var tl = {};
@@ -907,7 +869,7 @@
      ------------------------------------------------------------------ */
   function initInteraction() {
     var down = null;
-    var interactive = 'a,button,input,select,textarea,label,table,.hud,.pcard,.zone,.jumper,.lightbox,.site-header,#keychain-canvas,.countdown,.logo-stage';
+    var interactive = 'a,button,input,select,textarea,label,table,.hud,.pcard,.zone,.jumper,.site-header,#keychain-canvas,.countdown,.logo-stage';
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'mouse') {
         S.pointer.x = (e.clientX / S.vw) * 2 - 1;
@@ -954,7 +916,6 @@
     initReveals();
     initJourney();
     initZones();
-    initLightbox();
     initInteraction();
     measure();
 
