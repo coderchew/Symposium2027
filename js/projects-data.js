@@ -39,7 +39,7 @@ const PROJECT_GROUPS = [
     cardLabel: 'Tier 1 project',          // screen-reader label prefix
     projects: [
       {
-        title: 'Project Lantern',
+        title: 'Project A',
         unit: 'HQ1387',
         description: '',
         category: 'ops',
@@ -47,7 +47,7 @@ const PROJECT_GROUPS = [
         tags: []
       },
       {
-        title: 'Project DIGLETT',
+        title: 'Project B',
         unit: 'HQ1387',
         description: '',
         category: 'ops',
@@ -55,7 +55,7 @@ const PROJECT_GROUPS = [
         tags: []
       },
       {
-        title: 'Project LATTICE',
+        title: 'Project C',
         unit: 'HQ1503',
         description: '',
         category: 'training',
@@ -63,8 +63,8 @@ const PROJECT_GROUPS = [
         tags: []
       },
       {
-        title: 'Ship Entity Exploration Knowledge Extraction Repository (SEEKER)',
-        shortTitle: 'SEEKER',
+        title: 'D',
+        shortTitle: 'D',
         unit: 'SAC',
         description: '',
         category: 'ops',
@@ -72,8 +72,8 @@ const PROJECT_GROUPS = [
         tags: []
       },
       {
-        title: 'Hydra XML Info Viewer (Hydra XIV)',
-        shortTitle: 'Hydra XIV',
+        title: 'E',
+        shortTitle: 'E',
         unit: 'SAC',
         description: '',
         category: 'ops',
@@ -81,7 +81,7 @@ const PROJECT_GROUPS = [
         tags: []
       },
       {
-        title: 'Safety Otter',
+        title: 'F',
         unit: 'Ops Br',
         description: '',
         category: 'safety',
@@ -97,21 +97,21 @@ const PROJECT_GROUPS = [
     cardLabel: 'HACK 26 winner',
     projects: [
       {
-        title: 'Team 3 - Admin Hub',
+        title: 'Team 3 - G',
         description: '',
         category: 'admin',
         zone: 'open',
         tags: []
       },
       {
-        title: 'Team 10 - ACERVerse',
+        title: 'Team 10 - H',
         description: '',
         category: 'admin',
         zone: 'open',
         tags: []
       },
       {
-        title: 'Team 2 - HR Parade State',
+        title: 'Team 2 - I',
         description: '',
         category: 'admin',
         zone: 'open',
