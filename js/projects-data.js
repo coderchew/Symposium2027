@@ -12,6 +12,9 @@
                   hides the description area while it is empty.
      category     One of the keys in PROJECT_CATEGORIES (sets planet colour).
      zone         One of the keys in PROJECT_ZONES (sets the zone badge).
+     original*    originalTitle / originalShortTitle / originalUnit: the real
+                  (unmasked) names, kept for future use. NEVER displayed:
+                  the page code only reads the fields listed above.
      tags         Extra tags shown as chips, e.g. ['AI', 'Data Analytics'].
                   Leave [] for none.
 
@@ -39,24 +42,30 @@ const PROJECT_GROUPS = [
     cardLabel: 'Tier 1 project',          // screen-reader label prefix
     projects: [
       {
-        title: 'Project A',
-        unit: 'HQ1387',
+        title: 'A',
+        originalTitle: 'Project Lantern',
+        originalUnit: 'HQ1387',
+        unit: 'R5',
         description: '',
         category: 'ops',
         zone: 'secure',
         tags: []
       },
       {
-        title: 'Project B',
-        unit: 'HQ1387',
+        title: 'B',
+        originalTitle: 'Project DIGLETT',
+        originalUnit: 'HQ1387',
+        unit: 'R5',
         description: '',
         category: 'ops',
         zone: 'secure',
         tags: []
       },
       {
-        title: 'Project C',
-        unit: 'HQ1503',
+        title: 'C',
+        originalTitle: 'Project LATTICE',
+        originalUnit: 'HQ1503',
+        unit: 'STEC',
         description: '',
         category: 'training',
         zone: 'open',
@@ -64,6 +73,8 @@ const PROJECT_GROUPS = [
       },
       {
         title: 'D',
+        originalTitle: 'Ship Entity Exploration Knowledge Extraction Repository (SEEKER)',
+        originalShortTitle: 'SEEKER',
         shortTitle: 'D',
         unit: 'SAC',
         description: '',
@@ -73,6 +84,8 @@ const PROJECT_GROUPS = [
       },
       {
         title: 'E',
+        originalTitle: 'Hydra XML Info Viewer (Hydra XIV)',
+        originalShortTitle: 'Hydra XIV',
         shortTitle: 'E',
         unit: 'SAC',
         description: '',
@@ -82,6 +95,7 @@ const PROJECT_GROUPS = [
       },
       {
         title: 'F',
+        originalTitle: 'Safety Otter',
         unit: 'Ops Br',
         description: '',
         category: 'safety',
@@ -97,21 +111,24 @@ const PROJECT_GROUPS = [
     cardLabel: 'HACK 26 winner',
     projects: [
       {
-        title: 'Team 3 - G',
+        title: 'G',
+        originalTitle: 'Team 3 - Admin Hub',
         description: '',
         category: 'admin',
         zone: 'open',
         tags: []
       },
       {
-        title: 'Team 10 - H',
+        title: 'H',
+        originalTitle: 'Team 10 - ACERVerse',
         description: '',
         category: 'admin',
         zone: 'open',
         tags: []
       },
       {
-        title: 'Team 2 - I',
+        title: 'I',
+        originalTitle: 'Team 2 - HR Parade State',
         description: '',
         category: 'admin',
         zone: 'open',

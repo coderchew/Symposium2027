@@ -508,6 +508,47 @@
   /* ------------------------------------------------------------------
      Scroll reveals + booth counters
      ------------------------------------------------------------------ */
+  function initJourney() {
+    var list = $('.steps'), steps = $$('.step');
+    if (!list || !steps.length) return;
+    var cur = -1, timer = null, userTouched = false;
+    function set(i) {
+      cur = i;
+      steps.forEach(function (st, k) {
+        st.classList.toggle('is-lit', k <= i);
+        st.classList.toggle('is-current', k === i);
+        st.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+      list.style.setProperty('--p', steps.length > 1 ? Math.max(0, i) / (steps.length - 1) : 0);
+    }
+    steps.forEach(function (st, k) {
+      st.setAttribute('tabindex', '0');
+      st.setAttribute('role', 'button');
+      function pick() { userTouched = true; clearInterval(timer); set(k); }
+      st.addEventListener('click', pick);
+      st.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); steps[Math.min(k + 1, steps.length - 1)].focus(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); steps[Math.max(k - 1, 0)].focus(); }
+      });
+    });
+    set(-1);
+    function play() {
+      if (ACER.reduced) { set(steps.length - 1); return; }
+      var i = 0; set(0);
+      timer = setInterval(function () {
+        if (userTouched) { clearInterval(timer); return; }
+        i++; if (i >= steps.length) { clearInterval(timer); return; }
+        set(i);
+      }, 1300);
+    }
+    if (!('IntersectionObserver' in window)) { set(steps.length - 1); return; }
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { io.disconnect(); play(); }
+    }, { threshold: 0.5 });
+    io.observe(list);
+  }
+
   function initReveals() {
     var items = $$('.reveal');
     if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
@@ -873,6 +914,7 @@
     initLogo();
     initIntro();
     initReveals();
+    initJourney();
     initZones();
     initInteraction();
     measure();
